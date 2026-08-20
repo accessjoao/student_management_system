@@ -205,3 +205,112 @@ For questions and support:
 ---
 
 **Happy Coding! 🚀**
+
+Backend Test Loom Video: https://www.loom.com/share/7c75ca83f00943019dd76ec83b501ae6
+
+Frontend Test Loom Video: https://www.loom.com/share/18a3e346f5534a64bc548b1e8d187cdd
+
+## Joao Postman Notes
+
+**Login**
+
+POST http://localhost:5007/api/v1/auth/login
+
+Body:
+
+{
+  "username": "admin@school-admin.com",
+  "password": "3OU4zn3q6Zh9"
+}
+
+**Headers**
+
+Content-Type: application/json
+X-CSRF-Token: [cookie token]
+
+**Students**
+
+POST http://localhost:5007/api/v1/students
+
+Body:
+
+{
+  "name": "John Smith",
+  "email": "student@example.com"
+}
+
+GET http://localhost:5007/api/v1/students
+
+**Notices**
+
+POST http://localhost:5007/api/v1/notices
+
+Body:
+
+{
+  "title": "School Assembly",
+  "description": "All students are required to attend the assembly on Friday at 9 AM",
+  "status": 1,
+  "recipientType": "students",
+  "recipientRole": 3,
+  "firstField": null
+}
+
+GET http://localhost:5007/api/v1/notices
+
+PUT http://localhost:5007/api/v1/notices/:id
+
+Body:
+
+{
+  "title": "Updated Notice",
+  "description": "Updated description",
+  "status": 1,
+  "recipientType": "students",
+  "recipientRole": 3,
+  "firstField": null
+}
+
+DELETE http://localhost:5007/api/v1/notices/:id
+
+POST http://localhost:5007/api/v1/notices/:id/status
+
+Body:
+
+{
+  "status": 5
+}
+
+**Student Detail/Update/Delete**
+
+GET http://localhost:5007/api/v1/students/:id
+
+PUT http://localhost:5007/api/v1/students/:id
+
+Body:
+
+{
+  "name": "Updated Name",
+  "email": "updated@example.com"
+}
+
+DELETE http://localhost:5007/api/v1/students/:id
+
+POST http://localhost:5007/api/v1/students/:id/status
+
+Body:
+
+{
+  "status": false
+}
+
+**Authentication - Additional**
+
+GET http://localhost:5007/api/v1/auth/refresh
+
+POST http://localhost:5007/api/v1/auth/logout
+
+**PDF Generation**
+
+GET http://localhost:5007/api/v1/students/:id/report
+

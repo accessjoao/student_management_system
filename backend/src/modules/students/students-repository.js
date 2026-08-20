@@ -5,9 +5,9 @@ const getRoleId = async (roleName) => {
     const queryParams = [roleName];
     const { rows } = await processDBRequest({ query, queryParams });
     return rows[0].id;
-}
+};
 
-const findAllStudents = async (payload) => {
+const findAllStudents = async (payload = {}) => {
     const { name, className, section, roll } = payload;
     let query = `
         SELECT
@@ -41,14 +41,14 @@ const findAllStudents = async (payload) => {
 
     const { rows } = await processDBRequest({ query, queryParams });
     return rows;
-}
+};
 
 const addOrUpdateStudent = async (payload) => {
     const query = "SELECT * FROM student_add_update($1)";
     const queryParams = [payload];
     const { rows } = await processDBRequest({ query, queryParams });
     return rows[0];
-}
+};
 
 const findStudentDetail = async (id) => {
     const query = `
@@ -81,7 +81,7 @@ const findStudentDetail = async (id) => {
     const queryParams = [id];
     const { rows } = await processDBRequest({ query, queryParams });
     return rows[0];
-}
+};
 
 const findStudentToSetStatus = async ({ userId, reviewerId, status }) => {
     const now = new Date();
@@ -95,11 +95,11 @@ const findStudentToSetStatus = async ({ userId, reviewerId, status }) => {
     `;
     const queryParams = [status, now, reviewerId, userId];
     const { rowCount } = await processDBRequest({ query, queryParams });
-    return rowCount
-}
+    return rowCount;
+};
 
-const findStudentToUpdate = async (paylaod) => {
-    const { basicDetails: { name, email }, id } = paylaod;
+const findStudentToUpdate = async (payload) => {
+    const { basicDetails: { name, email }, id } = payload;
     const currentDate = new Date();
     const query = `
         UPDATE users
@@ -109,7 +109,16 @@ const findStudentToUpdate = async (paylaod) => {
     const queryParams = [name, email, currentDate, id];
     const { rows } = await processDBRequest({ query, queryParams });
     return rows;
-}
+};
+
+const deleteStudentById = async (id) => {
+    const deleteProfileQuery = 'DELETE FROM user_profiles WHERE user_id = $1';
+    const deleteUserQuery = 'DELETE FROM users WHERE id = $1';
+
+    await processDBRequest({ query: deleteProfileQuery, queryParams: [id] });
+    const { rowCount } = await processDBRequest({ query: deleteUserQuery, queryParams: [id] });
+    return rowCount;
+};
 
 module.exports = {
     getRoleId,
@@ -117,5 +126,6 @@ module.exports = {
     addOrUpdateStudent,
     findStudentDetail,
     findStudentToSetStatus,
-    findStudentToUpdate
+    findStudentToUpdate,
+    deleteStudentById,
 };

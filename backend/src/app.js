@@ -1,13 +1,13 @@
 const express = require("express");
 const cookieParser = require("cookie-parser");
-const config = require('./config/.svn/config.env');
+const path = require("path");
 const dotenv = require("dotenv");
-dotenv.config();
+
+dotenv.config({ path: path.resolve(__dirname, "..", ".env") });
 
 const { handle404Error, handleGlobalError, syncConfigHandler } = require("./middlewares");
 const { v1Routes } = require("./routes/v1");
 const { cors } = require("./config");
-const path = require("path");
 const app = express();
 
 app.use(cors)

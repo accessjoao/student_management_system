@@ -1,5 +1,4 @@
-const axios = require('axios');
-const { ApiError, executeHandler } = require("../utils");
+const { ApiError } = require("../utils");
 
 const handleGlobalError = (err, req, res, next) => {
     console.error(err);
@@ -8,6 +7,10 @@ const handleGlobalError = (err, req, res, next) => {
     }
 
     return res.status(500).json({ error: "Internal server error" });
-}
+};
+
+const syncConfigHandler = () => {
+    // Intentionally no-op: configuration sync is not required for startup.
+};
 
 module.exports = { handleGlobalError, syncConfigHandler };
